@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EDU-FLOW - Smart Attendance System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  EDU-FLOW    
+  <span class="subtitle">Smart Attendance System</span>
+  <div class="lang-switch">
+    <select id="languageSelect" onchange="changeLanguage()">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
+</header>
+
+<!-- Login Page -->
+<div id="loginPage" class="container">
+  <div class="login-box">
+    <h2 id="loginTitle">Login to EDU-FLOW</h2>
+    <label for="roleSelect" id="roleLabel">Select Role:</label>
+    <select id="roleSelect">
+      <option value="teacher">Teacher</option>
+      <option value="govt">Government</option>
+    </select>
+    <br>
+    <label id="usernameLabel">Username</label>
+    <input type="text" placeholder="Enter username">
+    <label id="passwordLabel">Password</label>
+    <input type="password" placeholder="Enter password">
+    <br>
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- Teacher Dashboard -->
+<div id="teacherDashboard" class="container hidden">
+  <div class="card">
+    <h2 id="teacherTitle">Teacher Dashboard - EDU-FLOW</h2>
+    <label id="classSelectLabel">Select Class:</label>
+    <select>
+      <option>Class 6</option>
+      <option>Class 7</option>
+      <option>Class 8</option>
+    </select>
+    <br><br>
+    <button onclick="showAttendancePage()">View Attendance</button>
+    <button>Edit Attendance</button>
+  </div>
+</div>
+
+<!-- Government Dashboard -->
+<div id="govtDashboard" class="container hidden">
+  <div class="card">
+    <h2 id="govtTitle">Government Dashboard - EDU-FLOW</h2>
+    <h3 id="schoolSummaryTitle">School-wise Attendance Summary</h3>
+    <table>
+      <tr><th>School</th><th>Attendance %</th></tr>
+      <tr><td>Govt School A</td><td>92%</td></tr>
+      <tr><td>Govt School B</td><td>85%</td></tr>
+      <tr><td>Govt School C</td><td>78%</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3 id="graphTitle">Attendance Graph</h3>
+    <canvas id="attendanceChart"></canvas>
+  </div>
+  <div class="card">
+    <h3 id="teacherReportTitle">Teacher Reports</h3>
+    <p>Teacher A - Regular</p>
+    <p>Teacher B - Irregular</p>
+  </div>
+</div>
+
+<!-- Attendance Page -->
+<div id="attendancePage" class="container hidden">
+  <div class="card">
+    <h2 id="attendanceTitle">Attendance List</h2>
+    <table id="attendanceTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Data from spreadsheet will be inserted here -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Student Info -->
+<div id="studentInfo" class="container hidden">
+  <div class="card">
+    <h2 id="studentInfoTitle">Student Information</h2>
+    <p><b>Name:</b> Ravi Kumar</p>
+    <p><b>Roll No:</b> 1</p>
+    <p><b>Class:</b> 6</p>
+    <p><b>Attendance Record:</b> 95%</p>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
